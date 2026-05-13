@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLTA — Digital Magazine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bangers&family=Permanent+Marker&family=Oswald:wght@400;500;700&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0D0D0D;
+    --paper: #FFF9F0;
+    --gold: #FFE000;
+    --crimson: #FF0055;
+    --mist: #FFB3D1;
+    --mid: #7A5FA0;
+    --cyan: #00E5FF;
+    --orange: #FF6B00;
+    --panel-bg: #1A0033;
+    --font-display: 'Bangers', 'Black Han Sans', sans-serif;
+    --font-serif: 'Oswald', sans-serif;
+    --font-body: 'Comic Neue', 'Comic Sans MS', cursive;
+    --font-mono: 'Share Tech Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { 
+    background: var(--ink); 
+    color: var(--paper); 
+    font-family: var(--font-body); 
+    font-size: 16px; 
+    line-height: 1.6; 
+    overflow-x: hidden; 
+    -webkit-font-smoothing: antialiased;
+    background-image: 
+      radial-gradient(circle, rgba(255,0,85,0.04) 1px, transparent 1px),
+      radial-gradient(circle, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 20px 20px, 40px 40px;
+    background-position: 0 0, 10px 10px;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  img { display: block; max-width: 100%; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+  button { border: none; cursor: pointer; font-family: inherit; }
+
+  /* HEADER */
+  .site-header { 
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100; 
+    padding: 10px 24px; 
+    display: flex; align-items: center; justify-content: space-between; 
+    background: var(--ink); 
+    border-bottom: 4px solid var(--crimson); 
+    box-shadow: 0 4px 0 var(--gold), 0 8px 0 var(--cyan);
+  }
+  .logo { 
+    font-family: var(--font-display); 
+    font-size: 38px; 
+    letter-spacing: 0.06em; 
+    color: var(--gold); 
+    line-height: 1;
+    text-shadow: 3px 3px 0 var(--crimson), 6px 6px 0 rgba(0,0,0,0.5);
+    -webkit-text-stroke: 1px var(--ink);
+  }
+  .logo span { 
+    font-size: 10px; 
+    font-family: var(--font-mono); 
+    color: var(--cyan); 
+    letter-spacing: 0.2em; 
+    display: block; 
+    margin-top: -4px; 
+    text-shadow: none;
+    -webkit-text-stroke: 0;
+  }
+  .header-nav { display: flex; align-items: center; gap: 8px; }
+  .header-nav a { 
+    font-family: var(--font-display); 
+    font-size: 16px; 
+    letter-spacing: 0.12em; 
+    text-transform: uppercase; 
+    color: var(--paper); 
+    padding: 6px 12px; 
+    transition: color 0.2s, text-shadow 0.2s; 
+  }
+  .header-nav a:hover { color: var(--gold); text-shadow: 0 0 8px var(--gold), 2px 2px 0 var(--crimson); }
+  .btn-sub-h { 
+    background: var(--crimson); 
+    color: var(--paper); 
+    font-family: var(--font-display); 
+    font-size: 16px; 
+    letter-spacing: 0.12em; 
+    padding: 8px 18px; 
+    border-radius: 0; 
+    border: 2px solid var(--paper);
+    box-shadow: 3px 3px 0 var(--gold);
+    transition: all 0.15s; 
+  }
+  .btn-sub-h:hover { background: var(--gold); color: var(--ink); transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--crimson); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--gold); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; padding-top: 72px; }
+  .hero-bg-grid { 
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
+    background: 
+      repeating-linear-gradient(0deg, transparent, transparent 58px, rgba(255,0,85,0.07) 58px, rgba(255,0,85,0.07) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 58px, rgba(0,229,255,0.05) 58px, rgba(0,229,255,0.05) 60px);
+    pointer-events: none; 
+  }
+  /* Speed lines effect */
+  .hero-bg-grid::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 200%; height: 200%;
+    transform: translate(-50%,-50%);
+    background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 8.5deg, rgba(255,224,0,0.02) 8.5deg, rgba(255,224,0,0.02) 9deg);
+    pointer-events: none;
+  }
+  .hero-left { padding: 80px 48px 80px 32px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px; }
+  .hero-badge .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--crimson); animation: pulse 1.5s infinite; box-shadow: 0 0 0 3px rgba(255,0,85,0.3); }
+  @keyframes pulse { 0%,100%{opacity:1; transform: scale(1);} 50%{opacity:0.5; transform: scale(1.3);} }
+  .hero-badge span { 
+    font-family: var(--font-display); 
+    font-size: 14px; 
+    letter-spacing: 0.2em; 
+    text-transform: uppercase; 
+    color: var(--cyan);
+    background: rgba(0,229,255,0.1);
+    border: 1px solid var(--cyan);
+    padding: 4px 10px;
+  }
+  .hero-title { 
+    font-family: var(--font-display); 
+    font-size: clamp(72px, 10vw, 130px); 
+    line-height: 0.9; 
+    letter-spacing: 0.03em; 
+    color: var(--paper); 
+    margin-bottom: 12px;
+    -webkit-text-stroke: 2px var(--ink);
+    text-shadow: 5px 5px 0 var(--crimson), 10px 10px 0 rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .hero-title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 4px; top: 4px;
+    color: var(--gold);
+    -webkit-text-stroke: 0;
+    z-index: -1;
+    text-shadow: none;
+    opacity: 0.3;
+  }
+  .hero-subtitle { 
+    font-family: var(--font-serif); 
+    font-weight: 700;
+    font-size: clamp(20px, 2.5vw, 30px); 
+    color: var(--gold); 
+    margin-bottom: 24px; 
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    -webkit-text-stroke: 1px var(--ink);
+    text-shadow: 2px 2px 0 var(--orange);
+  }
+  .hero-desc { font-size: 15px; color: var(--mist); max-width: 380px; line-height: 1.7; margin-bottom: 48px; font-style: italic; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { 
+    background: var(--crimson); 
+    color: var(--paper); 
+    font-family: var(--font-display); 
+    font-size: 18px; 
+    letter-spacing: 0.12em; 
+    padding: 14px 32px; 
+    border-radius: 0; 
+    display: inline-block; 
+    border: 3px solid var(--paper);
+    box-shadow: 5px 5px 0 var(--gold);
+    transition: all 0.15s; 
+    text-transform: uppercase;
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--ink); transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--crimson); }
+  .btn-outline { 
+    border: 3px solid var(--cyan); 
+    color: var(--cyan); 
+    font-family: var(--font-display); 
+    font-size: 18px; 
+    letter-spacing: 0.12em; 
+    padding: 14px 32px; 
+    border-radius: 0; 
+    display: inline-block; 
+    box-shadow: 5px 5px 0 rgba(0,229,255,0.3);
+    transition: all 0.15s; 
+    text-transform: uppercase;
+  }
+  .btn-outline:hover { background: var(--cyan); color: var(--ink); transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--mid); }
+  .hero-scroll { position: absolute; bottom: 48px; left: 32px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); display: flex; align-items: center; gap: 12px; }
+  .hero-scroll::before { content: ''; display: block; width: 32px; height: 2px; background: var(--cyan); }
+  .hero-right { position: relative; overflow: hidden; }
+  .hero-img-wrap { width: 100%; height: 100%; min-height: 100vh; position: relative; }
+  .hero-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: brightness(0.6) contrast(1.2) saturate(1.4); }
+  .hero-img-overlay { 
+    position: absolute; inset: 0; 
+    background: linear-gradient(to right, var(--ink) 0%, transparent 25%), linear-gradient(to top, var(--ink) 0%, transparent 40%);
+  }
+  /* Manga screen-tone overlay */
+  .hero-img-overlay::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,0,85,0.15) 1px, transparent 1px);
+    background-size: 8px 8px;
+    mix-blend-mode: screen;
+  }
+  .hero-cover-card { 
+    position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); 
+    width: 200px; 
+    background: var(--ink); 
+    border: 3px solid var(--gold); 
+    padding: 16px; 
+    box-shadow: 6px 6px 0 var(--crimson);
+    animation: coverFloat 4s ease-in-out infinite; 
+  }
+  @keyframes coverFloat { 0%,100%{transform:translateX(-50%) translateY(0) rotate(-1deg);} 50%{transform:translateX(-50%) translateY(-10px) rotate(1deg);} }
+  .hero-cover-card .cv { font-family: var(--font-display); font-size: 32px; letter-spacing: 0.1em; color: var(--gold); display: block; text-shadow: 2px 2px 0 var(--crimson); }
+  .hero-cover-card .cv-theme { font-family: var(--font-serif); font-weight: 700; font-size: 12px; color: var(--cyan); display: block; margin-top: 2px; text-transform: uppercase; }
+  .hero-cover-card .cv-line { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.15em; color: var(--mist); text-transform: uppercase; margin-top: 10px; }
+  .hero-cover-card .cv-bar { height: 3px; background: linear-gradient(to right, var(--crimson), var(--gold), var(--cyan)); margin-top: 10px; }
+  .hero-vlabel { position: absolute; right: 20px; top: 50%; transform: translateY(-50%) rotate(90deg); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.3em; color: var(--cyan); opacity: 0.4; text-transform: uppercase; white-space: nowrap; }
+
+  /* SECTION BASICS */
+  .section { padding: 100px 32px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label { 
+    font-family: var(--font-display); 
+    font-size: 13px; 
+    letter-spacing: 0.3em; 
+    text-transform: uppercase; 
+    color: var(--cyan); 
+    margin-bottom: 16px; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+  }
+  .section-label::before { content: '◆'; color: var(--crimson); font-size: 10px; }
+  .section-title { 
+    font-family: var(--font-display); 
+    font-size: clamp(40px, 5vw, 72px); 
+    letter-spacing: 0.04em; 
+    color: var(--paper); 
+    line-height: 0.95; 
+    margin-bottom: 16px;
+    -webkit-text-stroke: 1.5px rgba(255,224,0,0.4);
+    text-shadow: 4px 4px 0 var(--crimson);
+  }
+  .section-subtitle { 
+    font-family: var(--font-body); 
+    font-style: italic; 
+    font-size: 17px; 
+    color: var(--mist); 
+    max-width: 560px; 
+    line-height: 1.6; 
+  }
+  .divider { border: none; border-top: 3px solid var(--crimson); margin: 0 32px; box-shadow: 0 2px 0 var(--gold); }
+
+  /* MAG NAV */
+  .mag-nav { 
+    background: var(--panel-bg); 
+    border-bottom: 3px solid var(--gold); 
+    border-top: 3px solid var(--crimson);
+    position: sticky; top: 72px; z-index: 90; overflow-x: auto; scrollbar-width: none; 
+  }
+  .mag-nav::-webkit-scrollbar { display: none; }
+  .mag-nav-inner { display: flex; padding: 0 32px; max-width: 1200px; margin: 0 auto; }
+  .mag-tab { 
+    font-family: var(--font-display); 
+    font-size: 16px; 
+    letter-spacing: 0.12em; 
+    color: var(--mist); 
+    padding: 14px 24px; 
+    border-bottom: 4px solid transparent; 
+    white-space: nowrap; 
+    background: none; 
+    transition: color 0.2s, border-color 0.2s, text-shadow 0.2s; 
+    text-transform: uppercase;
+  }
+  .mag-tab.active, .mag-tab:hover { color: var(--gold); border-bottom-color: var(--gold); text-shadow: 0 0 12px rgba(255,224,0,0.6); }
+
+  /* CURRENT ISSUE */
+  .issue-section { background: #0D0020; position: relative; overflow: hidden; }
+  .issue-section::before {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+    background: 
+      radial-gradient(ellipse at top right, rgba(255,0,85,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at bottom left, rgba(0,229,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .issue-layout { display: grid; grid-template-columns: 300px 1fr; gap: 64px; align-items: start; margin-top: 64px; }
+  .issue-cover { position: relative; aspect-ratio: 2/3; overflow: hidden; border: 4px solid var(--gold); box-shadow: 8px 8px 0 var(--crimson), 16px 16px 0 rgba(0,229,255,0.3); }
+  .issue-cover img { filter: brightness(0.8) contrast(1.2) saturate(1.5); }
+  .issue-cover-top { position: absolute; top: 0; left: 0; right: 0; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(rgba(0,0,0,0.8), transparent); }
+  .issue-cover-top .volta { font-family: var(--font-display); font-size: 24px; letter-spacing: 0.1em; color: var(--gold); text-shadow: 2px 2px 0 var(--crimson); }
+  .issue-cover-top .month { font-family: var(--font-mono); font-size: 9px; color: var(--cyan); letter-spacing: 0.2em; }
+  .issue-cover-meta { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 16px 16px; background: linear-gradient(transparent, rgba(0,0,0,0.95)); }
+  .issue-cover-meta .issue-num { font-family: var(--font-mono); font-size: 10px; color: var(--cyan); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 4px; }
+  .issue-cover-meta .issue-name { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.05em; color: var(--gold); text-shadow: 2px 2px 0 var(--crimson); }
+  .issue-badge { position: absolute; top: 14px; right: -4px; background: var(--crimson); color: var(--paper); font-family: var(--font-display); font-size: 13px; letter-spacing: 0.1em; padding: 4px 12px; transform: rotate(2deg); box-shadow: 3px 3px 0 var(--gold); border: 2px solid var(--paper); }
+  .issue-theme-tag { display: inline-block; border: 2px solid var(--cyan); color: var(--cyan); font-family: var(--font-display); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 12px; margin-bottom: 20px; background: rgba(0,229,255,0.08); }
+  .issue-title { font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 900; color: var(--paper); line-height: 1.1; margin-bottom: 8px; text-shadow: 3px 3px 0 rgba(255,0,85,0.5); }
+  .issue-title em { color: var(--gold); font-style: italic; text-shadow: 2px 2px 0 var(--orange); }
+  .issue-editor-note { font-size: 14px; color: var(--mist); line-height: 1.8; margin-bottom: 32px; max-width: 480px; border-left: 4px solid var(--crimson); padding-left: 20px; font-style: italic; background: rgba(255,0,85,0.05); }
+  .toc-label { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+  .toc-item { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border: 2px solid rgba(255,224,0,0.15); transition: border-color 0.2s, background 0.2s; cursor: pointer; position: relative; }
+  .toc-item:hover { border-color: var(--gold); background: rgba(255,224,0,0.05); }
+  .toc-item.locked::after { content: '🔒'; font-size: 10px; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); opacity: 0.7; }
+  .toc-num { font-family: var(--font-display); font-size: 32px; color: var(--crimson); line-height: 1; min-width: 40px; text-shadow: 2px 2px 0 rgba(255,0,85,0.3); }
+  .toc-chapter { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 2px; }
+  .toc-name { font-family: var(--font-serif); font-size: 15px; color: var(--paper); font-weight: 500; }
+  .toc-cat { font-family: var(--font-display); font-size: 11px; color: var(--gold); margin-left: auto; min-width: 60px; text-align: right; text-transform: uppercase; letter-spacing: 0.1em; }
+  .issue-actions { display: flex; gap: 12px; }
+
+  /* SUBSCRIBE */
+  .subscribe-section { background: var(--paper); color: var(--ink); position: relative; overflow: hidden; }
+  .subscribe-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,0,85,0.03) 10px, rgba(255,0,85,0.03) 11px);
+    pointer-events: none;
+  }
+  .subscribe-section .section-label { color: var(--crimson); }
+  .subscribe-section .section-label::before { color: var(--crimson); }
+  .subscribe-section .section-title { color: var(--ink); text-shadow: 3px 3px 0 var(--crimson); -webkit-text-stroke: 1px rgba(0,0,0,0.2); }
+  .subscribe-section .section-subtitle { color: #3A2050; }
+  .sub-layout { display: grid; grid-template-columns: 1fr 360px; gap: 80px; align-items: center; margin-top: 64px; }
+  .sub-benefits { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; }
+  .sub-benefit { display: flex; align-items: flex-start; gap: 16px; font-size: 15px; color: #1A0030; line-height: 1.5; }
+  .sub-benefit-icon { width: 36px; height: 36px; background: var(--crimson); color: var(--paper); font-family: var(--font-display); font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--gold); }
+  .sub-stats { display: flex; gap: 48px; }
+  .sub-stat .num { font-family: var(--font-display); font-size: 52px; color: var(--crimson); line-height: 1; display: block; text-shadow: 3px 3px 0 var(--gold); }
+  .sub-stat .label { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); }
+  .sub-card { background: var(--ink); color: var(--paper); padding: 40px 32px; position: relative; border: 4px solid var(--gold); box-shadow: 8px 8px 0 var(--crimson); }
+  .sub-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(to right, var(--crimson), var(--gold), var(--cyan)); }
+  .sub-card-label { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 8px; }
+  .sub-card-plan { font-family: var(--font-display); font-size: 30px; color: var(--paper); margin-bottom: 24px; text-shadow: 2px 2px 0 var(--crimson); }
+  .sub-price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 32px; }
+  .sub-price .curr { font-family: var(--font-display); font-size: 28px; color: var(--gold); }
+  .sub-price .amt { font-family: var(--font-display); font-size: 80px; color: var(--paper); line-height: 1; text-shadow: 4px 4px 0 var(--crimson); }
+  .sub-price .per { font-family: var(--font-mono); font-size: 12px; color: var(--mist); letter-spacing: 0.1em; }
+  .sub-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .sub-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--mist); font-family: var(--font-body); }
+  .sub-features li .chk { width: 20px; height: 20px; border: 2px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; background: rgba(255,224,0,0.1); }
+  .btn-sub-big { width: 100%; background: var(--crimson); color: var(--paper); font-family: var(--font-display); font-size: 22px; letter-spacing: 0.12em; padding: 16px; border-radius: 0; cursor: pointer; border: 3px solid var(--paper); box-shadow: 5px 5px 0 var(--gold); transition: all 0.15s; }
+  .btn-sub-big:hover { background: var(--gold); color: var(--ink); transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--crimson); }
+  .sub-guarantee { text-align: center; font-family: var(--font-mono); font-size: 10px; color: var(--mist); letter-spacing: 0.1em; margin-top: 16px; text-transform: uppercase; }
+
+  /* ARCHIVE */
+  .archive-section { background: #0A001A; }
+  .archive-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 40px 0; }
+  .filter-btn { font-family: var(--font-display); font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mist); padding: 8px 18px; border: 2px solid rgba(255,0,85,0.3); background: none; transition: all 0.2s; cursor: pointer; }
+  .filter-btn.active, .filter-btn:hover { color: var(--ink); background: var(--crimson); border-color: var(--crimson); box-shadow: 3px 3px 0 var(--gold); }
+  .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+  .archive-card { cursor: pointer; }
+  .archive-card:hover .archive-cover { transform: translateY(-6px) rotate(-1deg); }
+  .archive-cover { aspect-ratio: 2/3; border: 3px solid rgba(255,224,0,0.3); margin-bottom: 12px; position: relative; transition: transform 0.3s; overflow: hidden; box-shadow: 5px 5px 0 rgba(255,0,85,0.3); }
+  .archive-card:hover .archive-cover { box-shadow: 8px 8px 0 var(--crimson); border-color: var(--gold); }
+  .archive-cover img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65) saturate(1.4) contrast(1.2); transition: filter 0.4s; }
+  .archive-card:hover .archive-cover img { filter: brightness(0.8) saturate(1.6) contrast(1.2); }
+  .archive-cover-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+  .arc-tag-top { background: var(--crimson); font-family: var(--font-display); font-size: 10px; letter-spacing: 0.15em; color: var(--paper); padding: 3px 10px; text-transform: uppercase; align-self: flex-start; border: 1px solid var(--paper); }
+  .arc-bottom { background: linear-gradient(transparent, rgba(0,0,0,0.9)); margin: -12px; padding: 20px 12px 12px; }
+  .arc-label { font-family: var(--font-display); font-size: 30px; color: var(--gold); letter-spacing: 0.08em; display: block; text-shadow: 2px 2px 0 var(--crimson); }
+  .arc-bar { height: 3px; background: linear-gradient(to right, var(--crimson), var(--gold)); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; margin-top: 6px; }
+  .archive-card:hover .arc-bar { transform: scaleX(1); }
+  .arc-info .iss-num { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; color: var(--cyan); text-transform: uppercase; margin-bottom: 4px; }
+  .arc-info .iss-title { font-family: var(--font-display); font-size: 16px; color: var(--paper); margin-bottom: 4px; }
+  .arc-info .iss-date { font-family: var(--font-mono); font-size: 9px; color: var(--mist); letter-spacing: 0.1em; }
+
+  /* GALLERY */
+  .gallery-section { background: #050015; }
+  .gallery-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; gap: 32px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 80px; gap: 6px; }
+  .gallery-item { position: relative; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.3s; }
+  .gallery-item:hover { border-color: var(--gold); }
+  .gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 5; }
+  .gallery-item:nth-child(2) { grid-column: span 4; grid-row: span 3; }
+  .gallery-item:nth-child(3) { grid-column: span 3; grid-row: span 3; }
+  .gallery-item:nth-child(4) { grid-column: span 4; grid-row: span 4; }
+  .gallery-item:nth-child(5) { grid-column: span 3; grid-row: span 4; }
+  .gallery-item:nth-child(6) { grid-column: span 5; grid-row: span 3; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); filter: brightness(0.7) contrast(1.2) saturate(1.5); }
+  .gallery-item:hover img { transform: scale(1.06); filter: brightness(0.9) contrast(1.2) saturate(1.7); }
+  .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(10,0,30,0.97)); padding: 32px 16px 16px; transform: translateY(100%); transition: transform 0.3s; border-top: 3px solid var(--gold); }
+  .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+  .gallery-artist-name { font-family: var(--font-display); font-size: 18px; color: var(--paper); margin-bottom: 6px; text-shadow: 2px 2px 0 var(--crimson); }
+  .gallery-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .gallery-tag { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); border: 1px solid var(--cyan); padding: 2px 7px; background: rgba(0,229,255,0.1); }
+  .gallery-actions { display: flex; gap: 8px; }
+  .gbtn { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 12px; cursor: pointer; transition: all 0.15s; }
+  .gbtn.p { background: var(--crimson); color: var(--paper); border: 2px solid var(--paper); box-shadow: 3px 3px 0 var(--gold); }
+  .gbtn.p:hover { background: var(--gold); color: var(--ink); }
+  .gbtn.g { background: none; color: var(--paper); border: 2px solid rgba(255,255,255,0.4); }
+  .gbtn.g:hover { border-color: var(--cyan); color: var(--cyan); }
+  .artist-cards-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 24px; margin-top: 48px; }
+  .artist-card { border: 2px solid rgba(255,224,0,0.2); padding: 20px; transition: border-color 0.2s, box-shadow 0.2s; background: rgba(255,0,85,0.03); }
+  .artist-card:hover { border-color: var(--gold); box-shadow: 5px 5px 0 var(--crimson); }
+  .artist-avatar-img { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; border: 3px solid var(--crimson); margin-bottom: 16px; box-shadow: 3px 3px 0 var(--gold); }
+  .artist-avatar-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.4); }
+  .artist-name { font-family: var(--font-display); font-size: 20px; color: var(--paper); margin-bottom: 4px; text-shadow: 1px 1px 0 var(--crimson); }
+  .artist-role { font-family: var(--font-display); font-size: 12px; color: var(--cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px; }
+  .artist-desc { font-size: 13px; color: var(--mist); line-height: 1.6; margin-bottom: 16px; font-style: italic; }
+  .artist-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .artist-link { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); border: 2px solid rgba(255,179,209,0.3); padding: 5px 10px; transition: all 0.2s; }
+  .artist-link:hover { color: var(--gold); border-color: var(--gold); }
+  .artist-link.buy { background: var(--gold); color: var(--ink); border-color: var(--gold); box-shadow: 3px 3px 0 var(--crimson); }
+  .artist-link.buy:hover { background: var(--crimson); color: var(--paper); }
+
+  /* FASHION */
+  .fashion-section { background: var(--paper); color: var(--ink); overflow: hidden; position: relative; }
+  .fashion-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,107,0,0.06) 1px, transparent 1px);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+  .fashion-section .section-label { color: var(--orange); }
+  .fashion-section .section-label::before { color: var(--orange); }
+  .fashion-section .section-title { color: var(--ink); text-shadow: 3px 3px 0 var(--orange); -webkit-text-stroke: 1px rgba(0,0,0,0.15); }
+  .fashion-marquee-wrap { overflow: hidden; padding: 14px 0; margin: 40px 0; white-space: nowrap; background: var(--ink); border-top: 4px solid var(--crimson); border-bottom: 4px solid var(--gold); }
+  .fashion-marquee { display: inline-flex; gap: 48px; animation: marquee 22s linear infinite; }
+  .fashion-marquee span { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; }
+  .fashion-marquee .dot { color: var(--crimson); }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .fashion-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; margin-bottom: 5px; }
+  .fashion-cell { position: relative; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.3s; }
+  .fashion-cell:hover { border-color: var(--orange); }
+  .fashion-cell:first-child { grid-column: span 2; grid-row: span 2; }
+  .fashion-cell-img { aspect-ratio: 1; overflow: hidden; }
+  .fashion-cell:first-child .fashion-cell-img { aspect-ratio: unset; height: 100%; min-height: 400px; }
+  .fashion-cell-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; filter: saturate(1.3) contrast(1.1); }
+  .fashion-cell:hover .fashion-cell-img img { transform: scale(1.04); filter: saturate(1.6) contrast(1.1); }
+  .fashion-cell-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px 16px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: var(--paper); border-top: 3px solid var(--orange); }
+  .fashion-cell-label .brand { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.08em; display: block; text-shadow: 2px 2px 0 var(--orange); }
+  .fashion-cell-label .season { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+  .fashion-text-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; }
+  .fashion-text-cell { background: var(--ink); color: var(--paper); padding: 24px; border-top: 3px solid var(--gold); }
+  .fashion-text-cell .cat { font-family: var(--font-display); font-size: 12px; color: var(--cyan); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; }
+  .fashion-text-cell .story-title { font-family: var(--font-serif); font-size: 16px; line-height: 1.4; margin-bottom: 8px; font-weight: 600; }
+  .fashion-text-cell .story-meta { font-family: var(--font-mono); font-size: 9px; color: var(--mist); letter-spacing: 0.1em; }
+
+  /* CREATORS */
+  .creators-section { background: #080015; }
+  .creators-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 4px; margin-top: 56px; }
+  .creator-card { background: #0D0025; padding: 32px; border: 2px solid rgba(255,0,85,0.15); position: relative; overflow: hidden; transition: background 0.3s, border-color 0.3s; }
+  .creator-card:hover { background: #150035; border-color: var(--crimson); }
+  .creator-card::after { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 0; background: linear-gradient(to bottom, var(--crimson), var(--gold)); transition: height 0.4s; }
+  .creator-card:hover::after { height: 100%; }
+  .creator-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--crimson), var(--mid), transparent); }
+  .creator-issue-tag { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--crimson); margin-bottom: 24px; display: block; }
+  .creator-pic { width: 76px; height: 76px; border-radius: 50%; overflow: hidden; border: 3px solid var(--gold); margin-bottom: 16px; box-shadow: 4px 4px 0 var(--crimson); }
+  .creator-pic img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.4) contrast(1.1); }
+  .creator-name { font-family: var(--font-display); font-size: 24px; color: var(--paper); margin-bottom: 4px; text-shadow: 2px 2px 0 rgba(255,0,85,0.4); }
+  .creator-role { font-family: var(--font-display); font-size: 12px; color: var(--cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+  .creator-quote { font-family: var(--font-body); font-style: italic; font-size: 14px; color: var(--mist); line-height: 1.7; margin-bottom: 24px; padding-left: 16px; border-left: 4px solid var(--gold); background: rgba(255,224,0,0.04); }
+  .creator-socials { display: flex; gap: 10px; flex-wrap: wrap; }
+  .creator-social { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mist); padding: 5px 12px; border: 2px solid rgba(255,179,209,0.25); transition: all 0.2s; }
+  .creator-social:hover { color: var(--gold); border-color: var(--gold); box-shadow: 3px 3px 0 var(--crimson); }
+
+  /* MOBILE NAV */
+  .mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: var(--ink); border-top: 4px solid var(--crimson); box-shadow: 0 -4px 0 var(--gold); padding: 8px 0 max(8px, env(safe-area-inset-bottom)); }
+  .mobile-nav-inner { display: flex; justify-content: space-around; align-items: center; }
+  .mobile-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 12px; background: none; color: var(--mist); font-family: var(--font-display); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .mobile-nav-btn.active { color: var(--gold); }
+  .mobile-nav-btn.active svg { filter: drop-shadow(0 0 4px var(--gold)); }
+  .mobile-nav-icon svg { width: 20px; height: 20px; }
+
+  /* FOOTER */
+  .footer { 
+    background: var(--panel-bg); 
+    border-top: 5px solid var(--gold); 
+    box-shadow: inset 0 5px 0 var(--crimson);
+    padding: 80px 32px 40px; 
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,224,0,0.02) 20px, rgba(255,224,0,0.02) 21px);
+    pointer-events: none;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+  .footer-top { display: grid; grid-template-columns: 280px 1fr 1fr 1fr; gap: 64px; margin-bottom: 64px; }
+  .footer-logo { font-family: var(--font-display); font-size: 48px; letter-spacing: 0.08em; color: var(--gold); line-height: 1; display: block; margin-bottom: 8px; text-shadow: 4px 4px 0 var(--crimson); -webkit-text-stroke: 1px rgba(0,0,0,0.3); }
+  .footer-tagline { font-family: var(--font-body); font-style: italic; font-size: 13px; color: var(--mist); line-height: 1.6; margin-bottom: 20px; }
+  .footer-nl { display: flex; margin-bottom: 12px; }
+  .footer-nl input { flex: 1; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,224,0,0.3); border-right: none; color: var(--paper); font-family: var(--font-mono); font-size: 11px; padding: 10px 14px; outline: none; }
+  .footer-nl input:focus { border-color: var(--gold); }
+  .footer-nl input::placeholder { color: var(--mid); }
+  .footer-nl button { background: var(--crimson); color: var(--paper); font-family: var(--font-display); font-size: 14px; letter-spacing: 0.1em; padding: 10px 18px; transition: all 0.2s; border: 2px solid var(--paper); border-left: none; }
+  .footer-nl button:hover { background: var(--gold); color: var(--ink); }
+  .footer-col h4 { font-family: var(--font-display); font-size: 16px; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 20px; text-shadow: 1px 1px 0 var(--crimson); }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { font-size: 13px; font-family: var(--font-body); color: var(--mist); transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 2px solid rgba(255,224,0,0.2); padding-top: 32px; flex-wrap: wrap; gap: 16px; }
+  .footer-copy { font-family: var(--font-mono); font-size: 10px; color: var(--mist); letter-spacing: 0.1em; }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-social { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mist); transition: color 0.2s, text-shadow 0.2s; }
+  .footer-social:hover { color: var(--gold); text-shadow: 0 0 8px rgba(255,224,0,0.5); }
+
+  /* REVEAL ANIMATION */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-img-wrap { height: 60vh; min-height: 360px; }
+    .hero-img-wrap img { position: relative; }
+    .issue-layout { grid-template-columns: 220px 1fr; gap: 40px; }
+    .sub-layout { grid-template-columns: 1fr; gap: 48px; }
+    .gallery-grid { grid-template-columns: repeat(6,1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 4; grid-row: span 4; }
+    .gallery-item:nth-child(2) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(3) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 3; grid-row: span 3; }
+    .gallery-item:nth-child(5) { grid-column: span 3; grid-row: span 3; }
+    .gallery-item:nth-child(6) { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    .site-header { padding: 14px 20px; }
+    .header-nav a, .btn-sub-h { display: none; }
+    .hamburger { display: flex; }
+    .mobile-nav { display: block; }
+    body { padding-bottom: 72px; }
+    .section { padding: 72px 20px; }
+    .divider { margin: 0 20px; }
+    .hero { padding-top: 64px; }
+    .hero-left { padding: 48px 20px; }
+    .hero-scroll, .hero-vlabel { display: none; }
+    .hero-img-wrap { min-height: 280px; height: 55vw; }
+    .issue-layout { grid-template-columns: 1fr; gap: 32px; }
+    .issue-cover { max-width: 220px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 120px; }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 3; }
+    .gallery-item:nth-child(2) { grid-column: span 1; grid-row: span 2; }
+    .gallery-item:nth-child(3) { grid-column: span 1; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 1; grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: span 1; grid-row: span 2; }
+    .gallery-item:nth-child(6) { display: none; }
+    .gallery-overlay { transform: translateY(0); background: linear-gradient(transparent 30%, rgba(0,0,0,0.9)); }
+    .fashion-grid { grid-template-columns: 1fr 1fr; }
+    .fashion-cell:first-child { grid-column: span 2; }
+    .fashion-text-row { grid-template-columns: 1fr; }
+    .creators-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    .mag-nav-inner { padding: 0 16px; }
+    .mag-tab { padding: 14px 16px; font-size: 14px; }
+    .gallery-header { flex-direction: column; align-items: flex-start; }
+    .archive-grid { grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 16px; }
+    .sub-stats { gap: 24px; }
+  }
+  @media (max-width: 480px) {
+    .hero-title { font-size: 56px; }
+    .hero-actions { flex-direction: column; }
+    .fashion-grid { grid-template-columns: 1fr; }
+    .fashion-cell:first-child { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">VOLTA<span>Digital Magazine</span></div>
+  <nav class="header-nav" aria-label="Main navigation">
+    <a href="#issue">Issue</a>
+    <a href="#archive">Archive</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#fashion">Fashion</a>
+    <a href="#creators">Creators</a>
+    <a href="#subscribe" class="btn-sub-h">Subscribe</a>
+  </nav>
+  <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" aria-label="Hero">
+  <div class="hero-bg-grid" aria-hidden="true"></div>
+  <div class="hero-left reveal">
+    <div class="hero-badge"><span class="dot"></span><span>Now Live — Vol. 07 Issue 03</span></div>
+    <h1 class="hero-title" data-text="ELECTRIC MYTHS">ELECTRIC<br>MYTHS</h1>
+    <p class="hero-subtitle">The Art & Culture Issue</p>
+    <p class="hero-desc">A digital storytelling magazine for art, fashion, and the underground. Each issue is a world. Explore it.</p>
+    <div class="hero-actions">
+      <a href="#issue" class="btn-primary">Read the Latest Issue</a>
+      <a href="#subscribe" class="btn-outline">Subscribe Monthly</a>
+    </div>
+    <p class="hero-scroll" aria-hidden="true">Scroll to explore</p>
+  </div>
+  <div class="hero-right" aria-hidden="true">
+    <div class="hero-img-wrap">
+      <!-- Unsplash: bold editorial fashion portrait, dark moody tones -->
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&q=80&auto=format&fit=crop" alt="Editorial fashion portrait" loading="eager">
+      <div class="hero-img-overlay"></div>
+      <div class="hero-cover-card">
+        <span class="cv">VOLTA</span>
+        <span class="cv-theme">Electric Myths</span>
+        <p class="cv-line">Vol. 07 · No. 03 · Jul 2025</p>
+        <div class="cv-bar"></div>
+      </div>
+      <div class="hero-vlabel">VOLTA · EST. 2019 · DIGITAL EDITION</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAGAZINE NAV -->
+<nav class="mag-nav" aria-label="Magazine sections">
+  <div class="mag-nav-inner">
+    <button class="mag-tab active" onclick="scrollToSection('issue')">Full Issue</button>
+    <button class="mag-tab" onclick="scrollToSection('archive')">Past Chapters</button>
+    <button class="mag-tab" onclick="scrollToSection('gallery')">Art Galleries</button>
+    <button class="mag-tab" onclick="scrollToSection('fashion')">Fashion</button>
+    <button class="mag-tab" onclick="scrollToSection('creators')">Creators</button>
+  </div>
+</nav>
+
+<!-- CURRENT ISSUE -->
+<section class="section issue-section" id="issue">
+  <div class="section-inner">
+    <p class="section-label">Current Issue</p>
+    <h2 class="section-title">ISSUE 07.03</h2>
+    <p class="section-subtitle">July 2025 — The Electric Myths Edition</p>
+    <div class="issue-layout reveal">
+      <div>
+        <div class="issue-cover">
+          <!-- Unsplash: dramatic moody editorial portrait -->
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80&auto=format&fit=crop&crop=top" alt="Issue 07.03 Cover — Electric Myths" loading="lazy">
+          <div class="issue-cover-top">
+            <span class="volta">VOLTA</span>
+            <span class="month">Jul 2025</span>
+          </div>
+          <div class="issue-cover-meta">
+            <div class="issue-num">Issue 07.03</div>
+            <div class="issue-name">Electric Myths</div>
+          </div>
+          <div class="issue-badge">NEW</div>
+        </div>
+      </div>
+      <div>
+        <div class="issue-theme-tag">Theme: Electric Myths</div>
+        <h3 class="issue-title">Where the <em>underground</em> surfaces</h3>
+        <blockquote class="issue-editor-note">"This issue is about the artists who don't wait for permission. The creators who make their own myth. From guerrilla galleries in east Seoul to fashion labs in Lisbon — Electric Myths is a love letter to the ones who burn bright." — Editor, VOLTA</blockquote>
+        <p class="toc-label">— Table of Contents</p>
+        <ul class="toc-list">
+          <li class="toc-item" role="button" tabindex="0">
+            <span class="toc-num">01</span>
+            <div><div class="toc-chapter">Cover Story</div><div class="toc-name">Neon Saints: Painters of the Digital Age</div></div>
+            <span class="toc-cat">Art</span>
+          </li>
+          <li class="toc-item" role="button" tabindex="0">
+            <span class="toc-num">02</span>
+            <div><div class="toc-chapter">Fashion Feature</div><div class="toc-name">Static Collection — Mirei Tanaka SS26</div></div>
+            <span class="toc-cat">Fashion</span>
+          </li>
+          <li class="toc-item" role="button" tabindex="0">
+            <span class="toc-num">03</span>
+            <div><div class="toc-chapter">Photography</div><div class="toc-name">Night Markets: A Photo Essay by Dara Osei</div></div>
+            <span class="toc-cat">Photo</span>
+          </li>
+          <li class="toc-item locked" role="button" tabindex="0">
+            <span class="toc-num">04</span>
+            <div><div class="toc-chapter">Long Read</div><div class="toc-name">The Myth of the Starving Artist is Over</div></div>
+            <span class="toc-cat">Essay</span>
+          </li>
+          <li class="toc-item locked" role="button" tabindex="0">
+            <span class="toc-num">05</span>
+            <div><div class="toc-chapter">Interview</div><div class="toc-name">Kai Lund on Building Culture Without Capital</div></div>
+            <span class="toc-cat">Interview</span>
+          </li>
+          <li class="toc-item locked" role="button" tabindex="0">
+            <span class="toc-num">06</span>
+            <div><div class="toc-chapter">Gallery</div><div class="toc-name">Electric Myths — 14 Artists, 14 Visions</div></div>
+            <span class="toc-cat">Gallery</span>
+          </li>
+        </ul>
+        <div class="issue-actions">
+          <a href="#" class="btn-primary">Start Reading</a>
+          <a href="#subscribe" class="btn-outline">Unlock Full Issue</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SUBSCRIBE -->
+<section class="section subscribe-section" id="subscribe">
+  <div class="section-inner">
+    <p class="section-label">Membership</p>
+    <h2 class="section-title">JOIN THE WORLD</h2>
+    <p class="section-subtitle">One subscription. Every issue. Full access to the archive, galleries, and creator universe.</p>
+    <div class="sub-layout">
+      <div>
+        <ul class="sub-benefits reveal">
+          <li class="sub-benefit"><div class="sub-benefit-icon">◈</div><div><strong>Full monthly digital issue</strong><br>Every chapter, gallery, and editorial — from cover to cover.</div></li>
+          <li class="sub-benefit"><div class="sub-benefit-icon">◎</div><div><strong>Complete archive access</strong><br>Every issue ever published. Curated collections and theme archives.</div></li>
+          <li class="sub-benefit"><div class="sub-benefit-icon">◆</div><div><strong>Exclusive artist galleries</strong><br>Work that only subscribers see. Private views, process shots, unreleased pieces.</div></li>
+          <li class="sub-benefit"><div class="sub-benefit-icon">◉</div><div><strong>Early access to fashion drops</strong><br>Pre-sale links, lookbooks, and first looks before the public.</div></li>
+          <li class="sub-benefit"><div class="sub-benefit-icon">✦</div><div><strong>Support independent creators</strong><br>Every subscription directly funds the artists, photographers, and writers in our pages.</div></li>
+        </ul>
+        <div class="sub-stats reveal">
+          <div class="sub-stat"><span class="num">14K+</span><span class="label">Subscribers</span></div>
+          <div class="sub-stat"><span class="num">07</span><span class="label">Volumes</span></div>
+          <div class="sub-stat"><span class="num">340+</span><span class="label">Creators Featured</span></div>
+        </div>
+      </div>
+      <div class="sub-card reveal">
+        <div class="sub-card-label">Most Popular Plan</div>
+        <div class="sub-card-plan">MONTHLY MEMBER</div>
+        <div class="sub-price"><span class="curr">$</span><span class="amt">9</span><span class="per">/ month</span></div>
+        <ul class="sub-features">
+          <li><span class="chk">✓</span> Full current issue access</li>
+          <li><span class="chk">✓</span> Entire back-issue archive</li>
+          <li><span class="chk">✓</span> Subscriber-only galleries</li>
+          <li><span class="chk">✓</span> Fashion drop early access</li>
+          <li><span class="chk">✓</span> Creator marketplace links</li>
+          <li><span class="chk">✓</span> Cancel anytime</li>
+        </ul>
+        <button class="btn-sub-big">Subscribe Now</button>
+        <p class="sub-guarantee">No commitment · Cancel anytime · Secure checkout</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" style="border-top-color:rgba(90,85,78,0.2);">
+
+<!-- ARCHIVE -->
+<section class="section archive-section" id="archive">
+  <div class="section-inner">
+    <p class="section-label">Archive</p>
+    <h2 class="section-title">PAST ISSUES</h2>
+    <p class="section-subtitle">Browse the full collection. Every issue a world, every world a keeper.</p>
+    <div class="archive-filters reveal">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Stories</button>
+      <button class="filter-btn">Fashion</button>
+      <button class="filter-btn">Photography</button>
+      <button class="filter-btn">Art</button>
+      <button class="filter-btn">Interviews</button>
+    </div>
+    <div class="archive-grid reveal">
+
+      <!-- Archive card 1 -->
+      <div class="archive-card">
+        <div class="archive-cover">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=75&auto=format&fit=crop" alt="Issue 07.02 — Soft Power" loading="lazy">
+          <div class="archive-cover-overlay">
+            <span class="arc-tag-top">Fashion</span>
+            <div class="arc-bottom">
+              <span class="arc-label">VOLTA</span>
+              <div class="arc-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="arc-info">
+          <div class="iss-num">Vol. 07 · Issue 02</div>
+          <div class="iss-title">Soft Power</div>
+          <div class="iss-date">June 2025</div>
+        </div>
+      </div>
+
+      <!-- Archive card 2 -->
+      <div class="archive-card">
+        <div class="archive-cover">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75&auto=format&fit=crop" alt="Issue 07.01 — Still Light" loading="lazy">
+          <div class="archive-cover-overlay">
+            <span class="arc-tag-top">Photo</span>
+            <div class="arc-bottom">
+              <span class="arc-label">VOLTA</span>
+              <div class="arc-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="arc-info">
+          <div class="iss-num">Vol. 07 · Issue 01</div>
+          <div class="iss-title">Still Light</div>
+          <div class="iss-date">May 2025</div>
+        </div>
+      </div>
+
+      <!-- Archive card 3 -->
+      <div class="archive-card">
+        <div class="archive-cover">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&q=75&auto=format&fit=crop" alt="Issue 06.06 — Deep Current" loading="lazy">
+          <div class="archive-cover-overlay">
+            <span class="arc-tag-top">Art</span>
+            <div class="arc-bottom">
+              <span class="arc-label">VOLTA</span>
+              <div class="arc-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="arc-info">
+          <div class="iss-num">Vol. 06 · Issue 06</div>
+          <div class="iss-title">Deep Current</div>
+          <div class="iss-date">Apr 2025</div>
+        </div>
+      </div>
+
+      <!-- Archive card 4 -->
+      <div class="archive-card">
+        <div class="archive-cover">
+          <img src="https://images.unsplash.com/photo-1474366521628-c35e5a0c81c5?w=400&q=75&auto=format&fit=crop" alt="Issue 06.05 — Threshold" loading="lazy">
+          <div class="archive-cover-overlay">
+            <span class="arc-tag-top">Stories</span>
+            <div class="arc-bottom">
+              <span class="arc-label">VOLTA</span>
+              <div class="arc-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="arc-info">
+          <div class="iss-num">Vol. 06 · Issue 05</div>
+          <div class="iss-title">Threshold</div>
+          <div class="iss-date">Mar 2025</div>
+        </div>
+      </div>
+
+      <!-- Archive card 5 -->
+      <div class="archive-card">
+        <div class="archive-cover">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=75&auto=format&fit=crop&crop=top" alt="Issue 06.04 — New Skins" loading="lazy">
+          <div class="archive-cover-overlay">
+            <span class="arc-tag-top">Fashion</span>
+            <div class="arc-bottom">
+              <span class="arc-label">VOLTA</span>
+              <div class="arc-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="arc-info">
+          <div class="iss-num">Vol. 06 · Issue 04</div>
+          <div class="iss-title">New Skins</div>
+          <div class="iss-date">Feb 2025</div>
+        </div>
+      </div>
+
+      <!-- Archive card 6 -->
+      <div class="archive-card">
+        <div class="archive-cover">
+          <img src="https://images.unsplash.com/photo-1501084817091-a4f3d1d19e07?w=400&q=75&auto=format&fit=crop" alt="Issue 06.03 — Resonance" loading="lazy">
+          <div class="archive-cover-overlay">
+            <span class="arc-tag-top">Art</span>
+            <div class="arc-bottom">
+              <span class="arc-label">VOLTA</span>
+              <div class="arc-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="arc-info">
+          <div class="iss-num">Vol. 06 · Issue 03</div>
+          <div class="iss-title">Resonance</div>
+          <div class="iss-date">Jan 2025</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ART GALLERY -->
+<section class="section gallery-section" id="gallery">
+  <div class="section-inner">
+    <div class="gallery-header">
+      <div>
+        <p class="section-label">Art Gallery</p>
+        <h2 class="section-title">ELECTRIC MYTHS<br>EXHIBITION</h2>
+      </div>
+      <p class="section-subtitle" style="max-width:320px;">14 artists. 14 visions. A digital exhibition curated exclusively for this issue.</p>
+    </div>
+    <div class="gallery-grid reveal" role="list">
+
+      <div class="gallery-item" role="listitem">
+        <!-- Large hero piece: abstract/geometric art -->
+        <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=800&q=80&auto=format&fit=crop" alt="Artwork by Yuki Matsuda" loading="lazy">
+        <div class="gallery-overlay">
+          <div class="gallery-artist-name">Yuki Matsuda</div>
+          <div class="gallery-tags"><span class="gallery-tag">Digital</span><span class="gallery-tag">Geometry</span></div>
+          <div class="gallery-actions"><button class="gbtn p">View Gallery</button><button class="gbtn g">IG</button><button class="gbtn g">Shop</button></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" role="listitem">
+        <!-- Street / documentary photography -->
+        <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=80&auto=format&fit=crop" alt="Artwork by Dara Osei" loading="lazy">
+        <div class="gallery-overlay">
+          <div class="gallery-artist-name">Dara Osei</div>
+          <div class="gallery-tags"><span class="gallery-tag">Photography</span></div>
+          <div class="gallery-actions"><button class="gbtn p">View Gallery</button><button class="gbtn g">IG</button></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" role="listitem">
+        <!-- Colourful abstract painting -->
+        <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=600&q=80&auto=format&fit=crop" alt="Artwork by Seo-Yeon Park" loading="lazy">
+        <div class="gallery-overlay">
+          <div class="gallery-artist-name">Seo-Yeon Park</div>
+          <div class="gallery-tags"><span class="gallery-tag">Mixed Media</span></div>
+          <div class="gallery-actions"><button class="gbtn p">View Gallery</button><button class="gbtn g">Shop</button></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" role="listitem">
+        <!-- Dark painterly portrait -->
+        <img src="https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?w=600&q=80&auto=format&fit=crop" alt="Artwork by Léa Moreau" loading="lazy">
+        <div class="gallery-overlay">
+          <div class="gallery-artist-name">Léa Moreau</div>
+          <div class="gallery-tags"><span class="gallery-tag">Oil</span><span class="gallery-tag">Abstract</span></div>
+          <div class="gallery-actions"><button class="gbtn p">View Gallery</button><button class="gbtn g">Shop</button></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" role="listitem">
+        <!-- Sculpture / form -->
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80&auto=format&fit=crop" alt="Artwork by Jovan Ilić" loading="lazy">
+        <div class="gallery-overlay">
+          <div class="gallery-artist-name">Jovan Ilić</div>
+          <div class="gallery-tags"><span class="gallery-tag">Sculpture</span></div>
+          <div class="gallery-actions"><button class="gbtn p">View Gallery</button><button class="gbtn g">IG</button></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" role="listitem">
+        <!-- Illustration / graphic -->
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80&auto=format&fit=crop" alt="Artwork by Amara Diallo" loading="lazy">
+        <div class="gallery-overlay">
+          <div class="gallery-artist-name">Amara Diallo</div>
+          <div class="gallery-tags"><span class="gallery-tag">Illustration</span></div>
+          <div class="gallery-actions"><button class="gbtn p">View Gallery</button><button class="gbtn g">Shop</button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Artist cards row -->
+    <div class="artist-cards-row reveal">
+      <div class="artist-card">
+        <div class="artist-avatar-img">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80&auto=format&fit=crop&crop=face" alt="Yuki Matsuda" loading="lazy">
+        </div>
+        <div class="artist-name">Yuki Matsuda</div>
+        <div class="artist-role">Digital Artist · Tokyo</div>
+        <p class="artist-desc">Exploring sacred geometry through digital light and shadow. Featured in issue 07.03 and three previous volumes.</p>
+        <div class="artist-links">
+          <a href="#" class="artist-link">Instagram</a>
+          <a href="#" class="artist-link">Website</a>
+          <a href="#" class="artist-link buy">Buy Work</a>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-avatar-img">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=120&q=80&auto=format&fit=crop&crop=face" alt="Dara Osei" loading="lazy">
+        </div>
+        <div class="artist-name">Dara Osei</div>
+        <div class="artist-role">Photographer · Accra</div>
+        <p class="artist-desc">Documentary and fine-art photography spanning markets, bodies, and memory. Current issue cover photographer.</p>
+        <div class="artist-links">
+          <a href="#" class="artist-link">Instagram</a>
+          <a href="#" class="artist-link">Portfolio</a>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-avatar-img">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&q=80&auto=format&fit=crop&crop=face" alt="Seo-Yeon Park" loading="lazy">
+        </div>
+        <div class="artist-name">Seo-Yeon Park</div>
+        <div class="artist-role">Mixed Media · Seoul</div>
+        <p class="artist-desc">Textiles, print, and video collide in Seo-Yeon's practice — a meditation on identity and the archive.</p>
+        <div class="artist-links">
+          <a href="#" class="artist-link">Instagram</a>
+          <a href="#" class="artist-link buy">Buy Prints</a>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-avatar-img">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&q=80&auto=format&fit=crop&crop=face" alt="Léa Moreau" loading="lazy">
+        </div>
+        <div class="artist-name">Léa Moreau</div>
+        <div class="artist-role">Painter · Marseille</div>
+        <p class="artist-desc">Large-scale oils that feel like cities from above. Commissions open. Limited editions available in the shop.</p>
+        <div class="artist-links">
+          <a href="#" class="artist-link">Instagram</a>
+          <a href="#" class="artist-link">Website</a>
+          <a href="#" class="artist-link buy">Commissions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FASHION -->
+<section class="section fashion-section" id="fashion" style="padding-bottom:0;">
+  <div class="section-inner" style="padding-bottom:0;">
+    <p class="section-label">Fashion & Editorial</p>
+    <h2 class="section-title" style="color:var(--ink);">THE CATALOGUE</h2>
+    <p class="section-subtitle">Lookbooks, collections, and editorial shoots — curated with the same eye as our art gallery.</p>
+  </div>
+  <div class="fashion-marquee-wrap" aria-hidden="true">
+    <div class="fashion-marquee">
+      <span>Static Collection</span><span class="dot">·</span>
+      <span>Mirei Tanaka SS26</span><span class="dot">·</span>
+      <span>Night Market Lookbook</span><span class="dot">·</span>
+      <span>Threshold Editorial</span><span class="dot">·</span>
+      <span>New Skins Vol.II</span><span class="dot">·</span>
+      <span>Electric Threads</span><span class="dot">·</span>
+      <span>Static Collection</span><span class="dot">·</span>
+      <span>Mirei Tanaka SS26</span><span class="dot">·</span>
+      <span>Night Market Lookbook</span><span class="dot">·</span>
+      <span>Threshold Editorial</span><span class="dot">·</span>
+      <span>New Skins Vol.II</span><span class="dot">·</span>
+      <span>Electric Threads</span><span class="dot">·</span>
+    </div>
+  </div>
+  <div class="fashion-grid reveal">
+
+    <div class="fashion-cell">
+      <div class="fashion-cell-img">
+        <!-- Large hero fashion: editorial full-body dark fashion shoot -->
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=80&auto=format&fit=crop&crop=top" alt="Static Collection — Mirei Tanaka SS26" loading="lazy">
+      </div>
+      <div class="fashion-cell-label">
+        <span class="brand">Static Collection</span>
+        <span class="season">Mirei Tanaka · SS26</span>
+      </div>
+    </div>
+
+    <div class="fashion-cell">
+      <div class="fashion-cell-img">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80&auto=format&fit=crop" alt="Night Bloom — Kio Studio Editorial" loading="lazy">
+      </div>
+      <div class="fashion-cell-label">
+        <span class="brand">Night Bloom</span>
+        <span class="season">Kio Studio · Editorial</span>
+      </div>
+    </div>
+
+    <div class="fashion-cell">
+      <div class="fashion-cell-img">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=80&auto=format&fit=crop" alt="Harsh Tender Collection VI" loading="lazy">
+      </div>
+      <div class="fashion-cell-label">
+        <span class="brand">Harsh Tender</span>
+        <span class="season">Collection VI</span>
+      </div>
+    </div>
+
+    <div class="fashion-cell">
+      <div class="fashion-cell-img">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&q=80&auto=format&fit=crop" alt="Dissolve — Arvo FW25" loading="lazy">
+      </div>
+      <div class="fashion-cell-label">
+        <span class="brand">Dissolve</span>
+        <span class="season">Arvo · FW25</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="fashion-text-row">
+    <div class="fashion-text-cell">
+      <div class="cat">Feature</div>
+      <div class="story-title">Silence as Silhouette: Mirei Tanaka's New Language</div>
+      <div class="story-meta">By Callie Ren · 07.03</div>
+    </div>
+    <div class="fashion-text-cell">
+      <div class="cat">Interview</div>
+      <div class="story-title">Kio Studio: When Fashion Refuses to Explain Itself</div>
+      <div class="story-meta">By Tomás Valle · 07.03</div>
+    </div>
+    <div class="fashion-text-cell">
+      <div class="cat">Drops</div>
+      <div class="story-title">Early Access: Electric Threads Limited Edition — Subscribers Only</div>
+      <div class="story-meta">Available July 20</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CREATORS -->
+<section class="section creators-section" id="creators">
+  <div class="section-inner">
+    <p class="section-label">Creator Spotlight</p>
+    <h2 class="section-title">THE PEOPLE<br>INSIDE</h2>
+    <p class="section-subtitle">The artists, writers, photographers, and designers making VOLTA what it is.</p>
+    <div class="creators-grid reveal">
+
+      <div class="creator-card">
+        <span class="creator-issue-tag">↯ Issue 07.03 · Cover Artist</span>
+        <div class="creator-pic">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&auto=format&fit=crop&crop=face" alt="Yuki Matsuda" loading="lazy">
+        </div>
+        <div class="creator-name">Yuki Matsuda</div>
+        <div class="creator-role">Digital Artist</div>
+        <blockquote class="creator-quote">"I think about light the way other people think about language. It's all grammar, really — just different alphabets."</blockquote>
+        <div class="creator-socials">
+          <a href="#" class="creator-social">Instagram</a>
+          <a href="#" class="creator-social">Website</a>
+          <a href="#" class="creator-social">Shop</a>
+        </div>
+      </div>
+
+      <div class="creator-card">
+        <span class="creator-issue-tag">↯ Issue 07.03 · Photography</span>
+        <div class="creator-pic">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80&auto=format&fit=crop&crop=face" alt="Dara Osei" loading="lazy">
+        </div>
+        <div class="creator-name">Dara Osei</div>
+        <div class="creator-role">Photographer</div>
+        <blockquote class="creator-quote">"Night markets are the most honest places on earth. Everyone is hungry. Everyone is alive."</blockquote>
+        <div class="creator-socials">
+          <a href="#" class="creator-social">Instagram</a>
+          <a href="#" class="creator-social">Portfolio</a>
+        </div>
+      </div>
+
+      <div class="creator-card">
+        <span class="creator-issue-tag">↯ Issue 07.03 · Long Read</span>
+        <div class="creator-pic">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80&auto=format&fit=crop&crop=face" alt="Callie Ren" loading="lazy">
+        </div>
+        <div class="creator-name">Callie Ren</div>
+        <div class="creator-role">Writer & Editor</div>
+        <blockquote class="creator-quote">"The myth of the starving artist was always a control mechanism. I want to write the counter-history."</blockquote>
+        <div class="creator-socials">
+          <a href="#" class="creator-social">Twitter</a>
+          <a href="#" class="creator-social">Substack</a>
+        </div>
+      </div>
+
+      <div class="creator-card">
+        <span class="creator-issue-tag">↯ Issue 07.03 · Fashion Feature</span>
+        <div class="creator-pic">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80&auto=format&fit=crop&crop=face" alt="Mirei Tanaka" loading="lazy">
+        </div>
+        <div class="creator-name">Mirei Tanaka</div>
+        <div class="creator-role">Fashion Designer</div>
+        <blockquote class="creator-quote">"Static Collection started as a rejection of noise. Then I realized silence has its own texture."</blockquote>
+        <div class="creator-socials">
+          <a href="#" class="creator-social">Instagram</a>
+          <a href="#" class="creator-social">Shop</a>
+        </div>
+      </div>
+
+      <div class="creator-card">
+        <span class="creator-issue-tag">↯ Issue 07.03 · Interview Subject</span>
+        <div class="creator-pic">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80&auto=format&fit=crop&crop=face" alt="Kai Lund" loading="lazy">
+        </div>
+        <div class="creator-name">Kai Lund</div>
+        <div class="creator-role">Creative Director</div>
+        <blockquote class="creator-quote">"Culture doesn't need capital. It needs permission from itself. That's the only kind that matters."</blockquote>
+        <div class="creator-socials">
+          <a href="#" class="creator-social">Instagram</a>
+          <a href="#" class="creator-social">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="creator-card">
+        <span class="creator-issue-tag">↯ Issue 07.03 · Gallery Artist</span>
+        <div class="creator-pic">
+          <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=200&q=80&auto=format&fit=crop&crop=face" alt="Amara Diallo" loading="lazy">
+        </div>
+        <div class="creator-name">Amara Diallo</div>
+        <div class="creator-role">Illustrator</div>
+        <blockquote class="creator-quote">"I draw things that haven't happened yet. It's optimism in disguise."</blockquote>
+        <div class="creator-socials">
+          <a href="#" class="creator-social">Instagram</a>
+          <a href="#" class="creator-social">Shop</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo">VOLTA</span>
+        <p class="footer-tagline">A digital storytelling magazine for art, fashion, and culture. Published monthly.</p>
+        <div class="footer-nl">
+          <input type="email" placeholder="your@email.com" aria-label="Newsletter email">
+          <button>Subscribe</button>
+        </div>
+        <p style="font-family:var(--font-mono);font-size:10px;color:var(--mid);letter-spacing:0.1em;">Free weekly dispatch. Unsubscribe anytime.</p>
+      </div>
+      <div class="footer-col">
+        <h4>The Magazine</h4>
+        <ul>
+          <li><a href="#issue">Current Issue</a></li>
+          <li><a href="#archive">Archive</a></li>
+          <li><a href="#gallery">Art Gallery</a></li>
+          <li><a href="#fashion">Fashion</a></li>
+          <li><a href="#creators">Creators</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Membership</h4>
+        <ul>
+          <li><a href="#subscribe">Subscribe</a></li>
+          <li><a href="#">Gift a Subscription</a></li>
+          <li><a href="#">Student Rate</a></li>
+          <li><a href="#">Manage Account</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">About VOLTA</a></li>
+          <li><a href="#">Editorial Team</a></li>
+          <li><a href="#">Submit Work</a></li>
+          <li><a href="#">Advertise</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 VOLTA Magazine · All rights reserved · Vol. 07 · Photos via Unsplash</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social">Instagram</a>
+        <a href="#" class="footer-social">Twitter / X</a>
+        <a href="#" class="footer-social">TikTok</a>
+        <a href="#" class="footer-social">Substack</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <div class="mobile-nav-inner">
+    <button class="mobile-nav-btn active" onclick="mobileNav(this,'home')">
+      <div class="mobile-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+      Home
+    </button>
+    <button class="mobile-nav-btn" onclick="mobileNav(this,'issue')">
+      <div class="mobile-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      Issue
+    </button>
+    <button class="mobile-nav-btn" onclick="mobileNav(this,'gallery')">
+      <div class="mobile-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+      Gallery
+    </button>
+    <button class="mobile-nav-btn" onclick="mobileNav(this,'fashion')">
+      <div class="mobile-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.86H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.86l.58-3.57a2 2 0 00-1.34-2.23z"/></svg></div>
+      Fashion
+    </button>
+    <button class="mobile-nav-btn" onclick="mobileNav(this,'subscribe')">
+      <div class="mobile-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+      Join
+    </button>
+  </div>
+</nav>
+
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+  function mobileNav(btn, section) {
+    document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    scrollToSection(section);
+  }
+  const sections = ['issue','archive','gallery','fashion','creators'];
+  const tabs = document.querySelectorAll('.mag-tab');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 160;
+    let cur = null;
+    sections.forEach(id => { const el = document.getElementById(id); if (el && el.offsetTop <= y) cur = id; });
+    tabs.forEach((t,i) => t.classList.toggle('active', sections[i] === cur));
+  }, { passive: true });
+  const reveals = document.querySelectorAll('.reveal');
+  function checkReveals() {
+    reveals.forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible');
+    });
+  }
+  window.addEventListener('scroll', checkReveals, { passive: true });
+  checkReveals();
+  document.querySelectorAll('.toc-item').forEach(item => {
+    item.addEventListener('click', () => { if (item.classList.contains('locked')) scrollToSection('subscribe'); });
+    item.addEventListener('keydown', e => { if (e.key === 'Enter') item.click(); });
+  });
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  window.addEventListener('scroll', () => {
+    const hl = document.querySelector('.hero-left');
+    if (hl && window.scrollY < window.innerHeight) hl.style.transform = `translateY(${window.scrollY * 0.07}px)`;
+  }, { passive: true });
+</script>
+</body>
+</html>
